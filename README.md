@@ -126,3 +126,8 @@ live_cache/             Saved results that open instantly in the app
 ## License
 
 MIT. See [LICENSE](LICENSE).
+## API and load test
+
+FastAPI service (`src/api.py`): `/health`, `/analyze`, `/report`. Tests in `tests/` run in CI.
+
+Load test (Locust, 5 concurrent users, 60 s, localhost, cached brands only, one laptop): 278 requests, 0 failures. `/analyze` median 17 ms, p95 26 ms, p99 34 ms, max 74 ms. Offered load was about 4.7 requests/s, set by the test's pause between requests, so this is not a capacity limit. Before warm-up at startup was added, the first requests took 45-50 s while the ML libraries loaded. Requests are processed one brand at a time (single lock).

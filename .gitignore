@@ -19,3 +19,6 @@ app_backup*.py
 README_old.md
 reports/audit_labels.csv
 src/audit_sample.py
+.vscode/
+reports/load*
+src/patch_*.py
