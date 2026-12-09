@@ -16,6 +16,8 @@ async def lifespan(_app):
     if os.getenv("WARMUP", "1") == "1":
         log.info("warming up (importing the ML stack)...")
         import pipeline  # noqa: F401
+        import sentiment
+        sentiment.warm()
         log.info("ready")
     yield
 

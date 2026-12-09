@@ -22,3 +22,5 @@ src/audit_sample.py
 .vscode/
 reports/load*
 src/patch_*.py
+reports/review_multi.csv
+reports/label_changes.csv
